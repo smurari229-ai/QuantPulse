@@ -55,3 +55,20 @@ These are point-in-time observations, not a guarantee that future builds or depl
 Current status: **DEVELOPMENT ASSET — NOT YET VERIFIED AS PRODUCTION-READY OR SALE-COMPLETE**.
 
 A successful CI run and a READY Vercel deployment do not replace the remaining checks above.
+
+## Sale-readiness branch verification (2026-12-06)
+
+- Draft PR: https://github.com/smurari229-ai/QuantPulse/pull/3
+- Branch: sale-readiness-2026-12-06
+- GitHub Actions verify job: completed successfully. Steps passed: dependency install, TypeScript check, production dependency audit, engine smoke tests, and production build.
+- Vercel preview deployment: READY for commit 5eee75140c4474cacf04f2e251e4837ecdd2cdab.
+- Preview URL returned HTTP 200 and served the corrected Paper Trading & Risk Simulation page metadata.
+- Production URL also returned HTTP 200, but still serves the old main-branch metadata until the PR is reviewed and merged.
+- Vercel runtime error aggregation for the inspected 7-day window reported no runtime errors. A 30-minute production runtime-log query returned no matching error/fatal logs.
+- Vercel Security Review findings endpoint returned 404 in this connection, so a Vercel Security Review scan is NOT VERIFIED.
+- The preview build still reports a JavaScript bundle chunk of approximately 505.51 kB minified, slightly above Vite's 500 kB warning threshold. Code splitting should be considered before scaling the UI.
+- Main branch is reported as unprotected in the branch listing. The dedicated branch-protection endpoint was not readable through the connected GitHub integration, so required checks/settings could not be fully inspected.
+
+## Current handoff status
+
+This sale-readiness PR is intentionally left as a draft and has not been merged. Production remains unchanged. Manual browser interaction, legal/IP review, dependency license review, bundle optimization, and the Vercel Security Review remain outstanding.
