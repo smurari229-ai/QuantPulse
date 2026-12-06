@@ -50,6 +50,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
+  if (process.env.AI_ADVISORY_ENABLED !== 'true') {
+    return res.status(503).json({ error: 'Gemini advisory is disabled. Enable AI_ADVISORY_ENABLED=true only after reviewing API abuse controls and configuring a server-side GEMINI_API_KEY.' });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return res.status(503).json({ error: 'Real AI is not configured. Add GEMINI_API_KEY as a server-side environment variable.' });
 
