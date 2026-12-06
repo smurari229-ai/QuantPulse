@@ -132,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Safety Notice Footer */}
       <div className="mt-auto p-3 border-t border-slate-800 bg-slate-950/40 text-[10px] text-slate-400 leading-tight">
-        <p className="font-semibold text-slate-300 mb-0.5">Institutional Risk Mandate</p>
+        <p className="font-semibold text-slate-300 mb-0.5">Simulation Safety Rules</p>
         <p>No real money execution. AI decisions must pass deterministic pre-trade risk interception.</p>
       </div>
     </aside>
