@@ -8,25 +8,28 @@ Last reviewed: 2026-12-06
 - Default branch: `main`
 - Last verified production main SHA: `41f28044021cbb30b86050fef551a19642e7839d`
 - Sale-readiness branch: `sale-readiness-2026-12-06`
-- Candidate SHA at this review: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e`
+- Latest branch head at this review: `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3`
+- Previous application-code candidate: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e` (subsequent commits were documentation-only)
 - PR #3: https://github.com/smurari229-ai/QuantPulse/pull/3 — open, Draft, unmerged.
-- Vercel preview: https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app — READY for the candidate at the last verified deployment check.
+- Latest Vercel preview for exact latest head: https://quant-pulse-3dc37hek5-earnal-hub.vercel.app — READY.
 - No production promotion, main-branch update, release tag, or PR merge was performed.
 
 ### Exact candidate automated checks
 
 | Workflow | Result | Run |
 |---|---|---|
-| QuantPulse CI | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707525 |
-| Dependency Audit + CycloneDX SBOM | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707591 |
-| CodeQL JavaScript/TypeScript | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707602 |
+| QuantPulse CI | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439799 |
+| Dependency Audit + CycloneDX SBOM | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439811 |
+| CodeQL JavaScript/TypeScript | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439842 |
 
 CodeQL's JavaScript/TypeScript analysis job and all listed steps completed successfully. CI checks lockfile installation, TypeScript, smoke tests, and production build. The dependency workflow installs with `npm ci --ignore-scripts`, audits development and production dependencies, generates a CycloneDX SBOM, and uploads a temporary artifact. The SBOM is an inventory aid; it is not legal review of license obligations.
 
-### Remote HTTP evidence previously collected
+### Latest preview HTTP evidence
 
-- Homepage HTTP 200; title and metadata accurately identify paper-trading/risk-simulation and synthetic demo data.
-- Main JavaScript and CSS assets HTTP 200.
+- Exact-head preview https://quant-pulse-3dc37hek5-earnal-hub.vercel.app: homepage HTTP 200.
+- `GET /api/ai-decision` returns HTTP 405 with `Allow: POST`, as expected.
+- Configured CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers were observed.
+- Main JavaScript and CSS asset HTTP 200 checks were collected on the earlier preview candidate and have not been independently repeated for this exact-head preview.
 - `GET /api/ai-decision` returns HTTP 405 with `Allow: POST`, as expected.
 - CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers were observed.
 - Strict `script-src 'self'` blocks Vercel's optional injected `vercel.live` feedback script. Do not weaken CSP merely to restore that optional preview widget.
@@ -63,7 +66,7 @@ See `docs/MANUAL_QA_RUNBOOK.md` for the test-by-test checklist.
 
 ### GitHub branch protection
 - `main` branch protection: NOT ENABLED / NOT VERIFIED.
-- The connected integration previously received HTTP 403 for the branch-protection endpoint and exposes no branch-protection write action.
+- The connected integration could not verify the branch-protection endpoint and exposes no branch-protection write action.
 - Manual setting: GitHub repository → Settings → Branches → Add branch protection rule for `main`; require a pull request before merging and require `QuantPulse CI`, `Dependency Audit`, and `CodeQL` checks. Confirm the saved rule afterward.
 
 ### Product/operational work
