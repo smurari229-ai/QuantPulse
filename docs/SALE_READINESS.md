@@ -9,7 +9,7 @@ Last reviewed: 2026-12-06
 - Latest inspected main GitHub Actions run: completed successfully.
 - Vercel project: quant-pulse, linked to smurari229-ai/QuantPulse.
 - Latest inspected production deployment: READY, built from main commit 41f28044021cbb30b86050fef551a19642e7839d.
-- Draft PR #3 targets main from sale-readiness-2026-12-06. It is open and has not been merged; latest inspected head at this report update is c225ad04eee3676bae593ea515c349963827dee6.
+- Draft PR #3 targets main from sale-readiness-2026-12-06. It is open and has not been merged; latest inspected head at this report update is 9de0df98ca7f84d9472dd36d502b9653b80459ff.
 - No GitHub Releases were present at the time of the initial review.
 - No repository LICENSE file was present at the time of the initial review.
 - A package-lock.json is committed on the sale-readiness branch; the latest CI run verifies it with npm ci.
@@ -37,7 +37,7 @@ These are point-in-time observations, not a guarantee that future builds or depl
 - Pull request template covering verification, data provenance, trading safety, deployment impact, and rollback.
 - RELEASE_CHECKLIST.md covering source ownership, reproducible builds, security, financial safety, browser verification, and commercial handover.
 
-These files are committed. On PR head c225ad04eee3676bae593ea515c349963827dee6, QuantPulse CI completed all verification steps successfully: npm ci, TypeScript check, production dependency audit, engine smoke tests, and production build. The separate full npm dependency audit completed successfully using npm ci --ignore-scripts and npm audit across production and development dependencies. The same audit job generated and uploaded a CycloneDX SBOM artifact (42,390-byte ZIP; 223 dependency components, all with license metadata recorded; metadata presence is not a legal license review). CodeQL was still running at the latest check for this exact head. Workflow configuration is not equivalent to a complete security certification.
+These files are committed. On PR head 9de0df98ca7f84d9472dd36d502b9653b80459ff, QuantPulse CI completed all verification steps successfully: npm ci, TypeScript check, production dependency audit, engine smoke tests, and production build. The separate full npm dependency audit completed successfully using npm ci --ignore-scripts and npm audit across production and development dependencies. The same audit job generated and uploaded a CycloneDX SBOM artifact (42,390-byte ZIP; 223 dependency components, all with license metadata recorded; metadata presence is not a legal license review). CodeQL was pending at the latest check for this exact head. Workflow configuration is not equivalent to a complete security certification.
 
 ## Remaining work before calling this production-ready or sale-complete
 
@@ -51,7 +51,7 @@ These files are committed. On PR head c225ad04eee3676bae593ea515c349963827dee6, 
 - Add a production-grade rate limit/abuse-control layer for the Gemini API route before enabling AI_ADVISORY_ENABLED=true on any public deployment. It is disabled by default and has a smoke test for the default-off behavior.
 - Verify Vercel environment variables without exposing secret values; remove unused secrets where appropriate.
 - Add durable persistence, authentication, tenant isolation, backups, and operational monitoring only if the intended buyer requires a hosted multi-user SaaS.
-- The main JavaScript bundle was reduced from 505.51 kB to 292.12 kB by lazy-loading all 17 dashboard views; verified on Vercel preview commit 2a0349c7ad97e7aa8fb626ca644febb17698c618. Individual view chunks are below 27 kB in that build.
+- The main JavaScript bundle was reduced from 505.51 kB to 293.85 kB by lazy-loading all 17 dashboard views; verified on Vercel preview commit 9de0df98ca7f84d9472dd36d502b9653b80459ff. Individual view chunks are below 27 kB in that build. The same preview includes compact mobile navigation for all 17 views.
 - The UI header/sidebar now use accurate paper-simulator wording instead of unsupported institutional-grade labels.
 - Capture original screenshots and a short walkthrough from the exact release candidate.
 - Enable main-branch protection and require passing checks before allowing direct merges, if repository settings permit.
@@ -89,4 +89,4 @@ A successful CI run and a READY Vercel deployment do not replace the remaining c
 
 ## Current handoff status
 
-PR #3 remains a draft and must not be merged solely because CI passed. CodeQL completion on the latest head, dependency and IP review, manual browser/mobile checks, CSP validation, Gemini API abuse controls before opt-in, and release checklist evidence remain outstanding. The Gemini advisory endpoint is now disabled by default and a smoke test confirms the default-off response; the API must remain disabled on public deployment until production-grade rate limiting and spend controls are added. The current PR preview must be checked against the latest docs/code commit; production main remains unchanged. Production main and production environment variables have not been changed by this work.
+PR #3 remains a draft and must not be merged solely because CI passed. CodeQL completion on the latest head, dependency and IP review, manual browser/mobile checks, CSP validation, Gemini API abuse controls before opt-in, and release checklist evidence remain outstanding. The Gemini advisory endpoint is now disabled by default and a smoke test confirms the default-off response; the API must remain disabled on public deployment until production-grade rate limiting and spend controls are added. The latest PR preview for commit 9de0df98ca7f84d9472dd36d502b9653b80459ff is READY; production main remains unchanged. Production main and production environment variables have not been changed by this work.
