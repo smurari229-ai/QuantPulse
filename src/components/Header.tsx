@@ -37,10 +37,10 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="flex items-center space-x-2">
               <span className="font-semibold text-slate-100 tracking-tight text-base">QuantPulse</span>
               <span className="text-[10px] font-mono uppercase bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded border border-slate-700">
-                Institutional AI Engine
+                PAPER TRADING SIMULATOR
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium">Algorithmic Risk & Execution Architecture</p>
+            <p className="text-[11px] text-slate-400 font-medium">Synthetic market data · Paper execution only</p>
           </div>
         </div>
 
@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div
               id="badge-live-blocked"
               className="flex items-center space-x-1.5 px-2.5 py-1 bg-red-950/40 border border-red-800/60 rounded text-red-300 font-mono text-xs font-semibold tracking-wide"
-              title="Real-money execution is hard-blocked by institutional risk governance."
+              title="Real-money execution is hard-blocked by simulation safety controls."
             >
               <ShieldAlert className="w-3.5 h-3.5 text-red-400" />
               <span>LIVE TRADING BLOCKED</span>
