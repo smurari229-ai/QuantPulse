@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
   const isEmergency = killSwitchState.isEmergencyStopTripped || killSwitchState.isGlobalTradingOff;
 
   return (
-    <header id="platform-main-header" className="bg-slate-900 border-b border-slate-800 text-slate-100 px-4 py-2.5 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+    <header id="platform-main-header" className="bg-slate-900 border-b border-slate-800 text-slate-100 px-2 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 shadow-sm">
       {/* Brand & Mode */}
       <div className="flex items-center space-x-3">
         <div className="flex items-center space-x-2">
@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
                 PAPER TRADING SIMULATOR
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium">Synthetic market data · Paper execution only</p>
+            <p className="hidden sm:block text-[11px] text-slate-400 font-medium">Synthetic market data · Paper execution only</p>
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({
             title="Immediately halt all order execution and freeze active strategies."
           >
             <ShieldAlert className="w-4 h-4" />
-            <span>KILL SWITCH</span>
+            <span className="hidden sm:inline">KILL SWITCH</span><span className="sm:hidden">KILL</span>
           </button>
         )}
       </div>
