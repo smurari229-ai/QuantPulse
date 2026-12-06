@@ -1,0 +1,42 @@
+name: Dependency Audit
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Audit all npm dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install exact locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
+      - name: Generate CycloneDX software bill of materials
+        run: npm sbom --sbom-format cyclonedx > quantpulse-sbom.cdx.json
+      - name: Upload SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantpulse-sbom
+          path: quantpulse-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30

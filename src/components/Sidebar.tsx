@@ -91,7 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside id="platform-sidebar" className="w-64 bg-slate-900 border-r border-slate-800 text-slate-300 flex flex-col shrink-0 select-none overflow-y-auto">
+    <aside id="platform-sidebar" className="hidden md:flex w-64 bg-slate-900 border-r border-slate-800 text-slate-300 flex-col shrink-0 select-none overflow-y-auto">
       <div className="p-3 space-y-5">
         {navSections.map((section) => (
           <div key={section.group}>
@@ -132,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Safety Notice Footer */}
       <div className="mt-auto p-3 border-t border-slate-800 bg-slate-950/40 text-[10px] text-slate-400 leading-tight">
-        <p className="font-semibold text-slate-300 mb-0.5">Institutional Risk Mandate</p>
+        <p className="font-semibold text-slate-300 mb-0.5">Simulation Safety Rules</p>
         <p>No real money execution. AI decisions must pass deterministic pre-trade risk interception.</p>
       </div>
     </aside>

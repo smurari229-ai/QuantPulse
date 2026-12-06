@@ -1,6 +1,6 @@
 {
-  "name": "QuantPulse AI Trading Platform",
-  "description": "Institutional-grade AI quantitative trading platform with market data validation, multi-strategy backtesting, deterministic risk engine, paper trading simulation, audit logs, and kill switch safety systems.",
+  "name": "QuantPulse | Paper Trading & Risk Simulation",
+  "description": "Paper-trading and risk-simulation software using synthetic demo market data, simulated order workflows, deterministic risk checks, backtesting, and execution-safety controls.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -47,6 +47,8 @@ assert(!rejectedAck.success && rejectedAck.lifecycle.state === 'REJECTED', 'reje
 
 const bars = generateSyntheticDailyBars('NIFTY50', 120);
 assert(bars.length === 120, 'synthetic market generator returns requested bar count');
+const syntheticSnapshot = generateMarketSnapshot('NIFTY50', bars[bars.length - 1].close);
+assert(syntheticSnapshot.dataQuality.provider === 'SYNTHETIC_SIMULATOR', 'market snapshot provenance is explicitly labeled synthetic, never as a live exchange feed');
 const unsupportedStrategyResult = evaluateStrategySignal({ id: 'UNKNOWN_STRATEGY', name: 'Unknown', type: 'MOMENTUM', description: '', entryConditions: [], exitConditions: [], stopLossRule: '', takeProfitRule: '', positionSizingMethod: 'FIXED_FRACTIONAL', requiredIndicators: [], assumptions: [], isActive: true, minConfidenceThreshold: 0.5 }, 'NIFTY50', bars);
 assert(unsupportedStrategyResult.signal === 'NO_TRADE' && unsupportedStrategyResult.targetQuantity === 0, 'unknown strategy ids fail closed without falling through to another strategy');
 

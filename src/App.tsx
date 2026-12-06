@@ -1,23 +1,23 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Sidebar, NavViewId } from './components/Sidebar';
-import { PortfolioView } from './components/views/PortfolioView';
-import { MarketOverviewView } from './components/views/MarketOverviewView';
-import { MarketAnalysisView } from './components/views/MarketAnalysisView';
-import { NewsEventView } from './components/views/NewsEventView';
-import { AiDecisionView } from './components/views/AiDecisionView';
-import { StrategyStatusView } from './components/views/StrategyStatusView';
-import { BacktestingLabView } from './components/views/BacktestingLabView';
-import { PaperTradingView } from './components/views/PaperTradingView';
-import { OrdersHistoryView } from './components/views/OrdersHistoryView';
-import { RiskMonitorView } from './components/views/RiskMonitorView';
-import { AuditLogsView } from './components/views/AuditLogsView';
-import { KillSwitchSafetyView } from './components/views/KillSwitchSafetyView';
-import { FailureSimulatorView } from './components/views/FailureSimulatorView';
-import { ArchitectureRoadmapView } from './components/views/ArchitectureRoadmapView';
-import { SystemDesignDocsView } from './components/views/SystemDesignDocsView';
-import { TestingMatrixView } from './components/views/TestingMatrixView';
-import { SettingsView } from './components/views/SettingsView';
+const PortfolioView = React.lazy(() => import('./components/views/PortfolioView').then((module) => ({ default: module.PortfolioView })));
+const MarketOverviewView = React.lazy(() => import('./components/views/MarketOverviewView').then((module) => ({ default: module.MarketOverviewView })));
+const MarketAnalysisView = React.lazy(() => import('./components/views/MarketAnalysisView').then((module) => ({ default: module.MarketAnalysisView })));
+const NewsEventView = React.lazy(() => import('./components/views/NewsEventView').then((module) => ({ default: module.NewsEventView })));
+const AiDecisionView = React.lazy(() => import('./components/views/AiDecisionView').then((module) => ({ default: module.AiDecisionView })));
+const StrategyStatusView = React.lazy(() => import('./components/views/StrategyStatusView').then((module) => ({ default: module.StrategyStatusView })));
+const BacktestingLabView = React.lazy(() => import('./components/views/BacktestingLabView').then((module) => ({ default: module.BacktestingLabView })));
+const PaperTradingView = React.lazy(() => import('./components/views/PaperTradingView').then((module) => ({ default: module.PaperTradingView })));
+const OrdersHistoryView = React.lazy(() => import('./components/views/OrdersHistoryView').then((module) => ({ default: module.OrdersHistoryView })));
+const RiskMonitorView = React.lazy(() => import('./components/views/RiskMonitorView').then((module) => ({ default: module.RiskMonitorView })));
+const AuditLogsView = React.lazy(() => import('./components/views/AuditLogsView').then((module) => ({ default: module.AuditLogsView })));
+const KillSwitchSafetyView = React.lazy(() => import('./components/views/KillSwitchSafetyView').then((module) => ({ default: module.KillSwitchSafetyView })));
+const FailureSimulatorView = React.lazy(() => import('./components/views/FailureSimulatorView').then((module) => ({ default: module.FailureSimulatorView })));
+const ArchitectureRoadmapView = React.lazy(() => import('./components/views/ArchitectureRoadmapView').then((module) => ({ default: module.ArchitectureRoadmapView })));
+const SystemDesignDocsView = React.lazy(() => import('./components/views/SystemDesignDocsView').then((module) => ({ default: module.SystemDesignDocsView })));
+const TestingMatrixView = React.lazy(() => import('./components/views/TestingMatrixView').then((module) => ({ default: module.TestingMatrixView })));
+const SettingsView = React.lazy(() => import('./components/views/SettingsView').then((module) => ({ default: module.SettingsView })));
 import { generateSyntheticDailyBars, generateMarketSnapshot, validateMarketDataSeries } from './engines/marketDataEngine';
 import { computeAllIndicators } from './engines/marketAnalysisEngine';
 import { generateAIDecision } from './engines/aiDecisionEngine';
@@ -112,8 +112,38 @@ export default function App() {
 
   return <div id="quantpulse-platform-root" className="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased selection:bg-blue-600 selection:text-white">
     <Header executionMode={executionMode} killSwitchState={killSwitchState} onTriggerKillSwitch={handleHeaderKillSwitch} dailyPnL={portfolio.dailyPnL} equity={portfolio.equity} isStaleData={isMarketDataStale} maxDataStalenessMs={riskConfig.maxDataStalenessMs} activeView={activeView} />
-    <div className="flex-1 flex min-h-0 min-w-0 overflow-hidden"><Sidebar activeView={activeView} onSelectView={setActiveView} failedRiskChecksCount={failedRiskChecksCount} />
-      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-auto p-4 md:p-6 bg-slate-950/60"><div className="w-full max-w-7xl min-w-0 mx-auto">
+    <div className="flex-1 flex flex-col md:flex-row min-h-0 min-w-0 overflow-hidden">
+      <div className="md:hidden border-b border-slate-800 bg-slate-900 p-2">
+        <label htmlFor="mobile-view-select" className="sr-only">Choose QuantPulse section</label>
+        <select
+          id="mobile-view-select"
+          aria-label="Choose QuantPulse section"
+          value={activeView}
+          onChange={(event) => setActiveView(event.target.value as NavViewId)}
+          className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="portfolio">Portfolio &amp; Capital</option>
+          <option value="market">Market Overview</option>
+          <option value="analysis">Market Analysis</option>
+          <option value="news">News &amp; Macro Events</option>
+          <option value="ai">AI Decision Engine</option>
+          <option value="strategy">Strategy Status</option>
+          <option value="backtest">Backtesting Lab</option>
+          <option value="paper">Paper Trading Console</option>
+          <option value="orders">Orders &amp; Trade History</option>
+          <option value="risk">Risk Monitor</option>
+          <option value="killswitch">Kill Switch &amp; Safety</option>
+          <option value="audit">Audit Trail</option>
+          <option value="failure_sim">Failure Simulation Lab</option>
+          <option value="roadmap">Architecture &amp; Roadmap</option>
+          <option value="system_design">Data Model &amp; APIs</option>
+          <option value="testing">Testing Matrix</option>
+          <option value="settings">Risk Rules &amp; Settings</option>
+        </select>
+      </div>
+      <Sidebar activeView={activeView} onSelectView={setActiveView} failedRiskChecksCount={failedRiskChecksCount} />
+      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-auto p-3 sm:p-4 md:p-6 bg-slate-950/60"><div className="w-full max-w-7xl min-w-0 mx-auto">
+        <React.Suspense fallback={<div role="status" aria-live="polite" className="rounded-lg border border-slate-800 bg-slate-900 p-4 text-sm text-slate-400">Loading QuantPulse view…</div>}>
         {activeView === 'portfolio' && <PortfolioView portfolio={portfolio} riskConfig={riskConfig} />}
         {activeView === 'market' && <MarketOverviewView selectedSymbol={selectedSymbol} onSelectSymbol={handleSelectSymbol} bars={bars} snapshot={marketSnapshot} validationResult={validationResult} isStaleData={isMarketDataStale} />}
         {activeView === 'analysis' && <MarketAnalysisView symbol={selectedSymbol} indicators={indicators} currentPrice={marketSnapshot.lastPrice} />}
@@ -131,6 +161,7 @@ export default function App() {
         {activeView === 'system_design' && <SystemDesignDocsView />}
         {activeView === 'testing' && <TestingMatrixView />}
         {activeView === 'settings' && <SettingsView executionMode={executionMode} riskConfig={riskConfig} onUpdateExecutionMode={setExecutionMode} onRiskConfigSaved={(nextConfig) => setRiskConfig({ ...nextConfig })} />}
+      </React.Suspense>
       </div></main>
     </div>
   </div>;

@@ -113,7 +113,7 @@ export function getLiveSnapshot(symbol: string, lastClose: number, options?: { i
     timestamp: Date.now() - latency,
     lastPrice: options?.injectAnomaly ? lastClose * 1.5 : lastClose,
     bid, ask, bidSize: 450, askSize: 520, volume24h: 1420500, high24h: lastClose * 1.018, low24h: lastClose * 0.985, change24h: 0.85,
-    dataQuality: { isStale, latencyMs: latency, missingCandlesCount: 0, isValidated: !options?.injectAnomaly && !isStale, provider: 'NSE_TICK_FEED_SIMULATOR' },
+    dataQuality: { isStale, latencyMs: latency, missingCandlesCount: 0, isValidated: !options?.injectAnomaly && !isStale, provider: 'SYNTHETIC_SIMULATOR' },
   };
 }
 

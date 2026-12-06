@@ -1,6 +1,6 @@
 import { PaperExecutionLedger } from '../src/engines/paperExecutionLedger';
 import { generateAIDecision } from '../src/engines/aiDecisionEngine';
-import { validateDecision, validateInput } from '../api/ai-decision';
+import aiDecisionHandler, { validateDecision, validateInput } from '../api/ai-decision';
 import { generateMarketSnapshot } from '../src/engines/marketDataEngine';
 import { INITIAL_PORTFOLIO_STATE } from '../src/engines/paperTradingEngine';
 import { DEFAULT_RISK_CONFIG, evaluateRiskGates } from '../src/engines/riskEngine';
@@ -111,6 +111,20 @@ assert(apiBadNews, 'AI API validator rejects out-of-range news sentiment');
 let apiBadDecision = false;
 try { validateDecision({ signal: 'LIVE_TRADE', confidence: 2, reasoning: 'bad', strategy: 'bad', risk_flags: [], required_checks: [] }); } catch { apiBadDecision = true; }
 assert(apiBadDecision, 'AI API decision validator rejects invalid signals and confidence');
+
+const originalAiAdvisoryEnabled = process.env.AI_ADVISORY_ENABLED;
+delete process.env.AI_ADVISORY_ENABLED;
+let disabledApiStatus = 0;
+let disabledApiPayload: unknown;
+const disabledApiResponse = {
+  status(code: number) { disabledApiStatus = code; return this; },
+  json(payload: unknown) { disabledApiPayload = payload; return payload; },
+  setHeader() {},
+};
+await aiDecisionHandler({ method: 'POST', body: { input: aiBase } }, disabledApiResponse);
+assert(disabledApiStatus === 503, 'Gemini advisory endpoint stays disabled by default');
+assert(typeof disabledApiPayload === 'object' && disabledApiPayload !== null && 'error' in disabledApiPayload, 'disabled Gemini endpoint returns a safe explanatory response');
+if (originalAiAdvisoryEnabled !== undefined) process.env.AI_ADVISORY_ENABLED = originalAiAdvisoryEnabled;
 
 
 
