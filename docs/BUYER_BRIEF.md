@@ -17,7 +17,7 @@ These are potential buyer categories, not confirmed leads or customer relationsh
 
 - React 19 + TypeScript + Vite frontend.
 - Domain modules for market-data simulation, indicators, strategy evaluation, risk checks, paper execution, order lifecycle, kill switch, audit events, and backtesting.
-- Optional server-side Gemini advisory endpoint.
+- Optional server-side Gemini advisory endpoint, disabled by default until the operator explicitly enables it after reviewing API abuse controls and spend limits.
 - GitHub Actions CI workflow and smoke-test suites.
 - Vercel deployment currently linked to the repository.
 
