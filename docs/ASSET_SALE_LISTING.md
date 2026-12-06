@@ -4,7 +4,7 @@
 > **Status:** Preview deployed; sale-readiness pull request open and unmerged  
 > **Last updated:** 2026-12-06  
 > **Repository:** https://github.com/smurari229-ai/QuantPulse  
-> **Preview:** https://quant-pulse-6cfvumt70-earnal-hub.vercel.app
+> **Preview:** https://quant-pulse-68edggw1u-earnal-hub.vercel.app
 
 ## Short description
 
@@ -31,17 +31,19 @@ The current codebase includes:
 5. There are no verified paying customers, revenue, profitability, retention, or trading-performance claims.
 6. No regulatory, exchange, broker, or financial-services approval is claimed.
 7. A commercial license and complete third-party dependency/IP redistribution review have not yet been selected/completed.
-8. Manual browser/device, keyboard/accessibility, CSP/security-header, and legal ownership reviews remain release gates.
-9. Branch protection is not enabled; the sale-readiness changes remain in an open draft PR and have not been merged to main.
+8. Manual interactive browser/device, keyboard/accessibility, and legal ownership reviews remain release gates. Configured security headers were observed remotely, but browser-level CSP behavior is not yet validated.
+9. Branch protection is not enabled / not verified; the sale-readiness changes remain in an open draft PR and have not been merged to main.
 
 ## Verification snapshot
 
-The latest documented reviewed PR head is `31b8aaddd5fcc6019899fe81f0bf391c4761ded4`:
-- QuantPulse CI: success (TypeScript check, runtime dependency audit, engine smoke tests, production build).
-- Full Dependency Audit: success; CycloneDX SBOM generated and uploaded as a temporary workflow artifact.
-- CodeQL: pending at the last verification; do not represent it as passed.
-- Vercel preview for that exact commit: READY.
-- The Vercel build output showed both smoke-test suites passing and 17 lazy-loaded view chunks. The build also emitted npm configuration/install-script warnings; they did not fail the build.
+Latest verified candidate at the time of this listing update: `0679bb1df42e4d9571bae85a9842c5691af5d79d` (sale-readiness branch; PR #3 remains Draft and unmerged):
+- QuantPulse CI: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195477.
+- Full Dependency Audit + CycloneDX SBOM: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195495.
+- CodeQL: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195456.
+- Vercel preview: READY — https://quant-pulse-68edggw1u-earnal-hub.vercel.app.
+- Remote HTTP checks: homepage 200, main JavaScript 200, stylesheet 200, AI endpoint GET 405 with Allow: POST.
+- Configured CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers observed in preview HTTP response. Browser-level CSP validation is still outstanding.
+- A manual QA runbook records the evidence and remaining manual checks at `docs/MANUAL_QA_RUNBOOK.md`.
 
 These checks are evidence of the workflows that ran, not a security certification, legal opinion, or validation of trading performance.
 
