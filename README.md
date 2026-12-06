@@ -14,7 +14,7 @@ QuantPulse is a TypeScript/React research application for exploring simulated ma
 - Backtesting with modeled spread, slippage, and transaction costs.
 - Optional Gemini advisory endpoint; AI output is advisory only and never authorizes an order.
 - TypeScript and engine smoke-test suites wired into GitHub Actions.
-- Dependabot update configuration, CodeQL analysis workflow, and pull-request dependency review workflow are included on the sale-readiness branch; their first successful runs must be verified.
+- Dependabot update configuration, CodeQL analysis, and a pull-request workflow that audits the full npm dependency tree are included on the sale-readiness branch; their first successful runs must be verified.
 
 ## Important current limitations
 
