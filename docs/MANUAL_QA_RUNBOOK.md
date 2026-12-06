@@ -3,9 +3,9 @@
 ## Candidate under test
 
 - Branch: `sale-readiness-2026-12-06`
-- Verified candidate at this report: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e`
-- Preview: https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app
-- Preview alias: https://quant-pulse-git-sale-readiness-2026-12-06-earnal-hub.vercel.app
+- Latest verified branch head at this report: `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3`
+- Latest Vercel preview for this exact head: https://quant-pulse-3dc37hek5-earnal-hub.vercel.app (READY)
+- Previous application-code candidate: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e`; subsequent commits refreshed documentation only.
 - PR: https://github.com/smurari229-ai/QuantPulse/pull/3 (Draft; unmerged)
 - Production main remains `41f28044021cbb30b86050fef551a19642e7839d`; this work did not change it.
 
@@ -13,17 +13,18 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| QuantPulse CI | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707525 |
-| Full Dependency Audit + CycloneDX SBOM | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707591 |
-| CodeQL JavaScript/TypeScript | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707602 |
+| QuantPulse CI | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439799 |
+| Full Dependency Audit + CycloneDX SBOM | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439811 |
+| CodeQL JavaScript/TypeScript | PASS on latest head `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` | https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439842 |
 
 CodeQL's JavaScript/TypeScript analysis job and all listed steps completed successfully. CI covers clean lockfile install, TypeScript check, smoke tests, and production build. Dependency Audit installs with `npm ci --ignore-scripts`, audits production and development dependencies, generates a CycloneDX SBOM, and uploads a temporary workflow artifact. SBOM license metadata is an inventory aid, not legal approval.
 
-## Remote HTTP checks previously completed
+## Latest preview HTTP checks
 
-- `/`: HTTP 200; page title and metadata describe paper trading/risk simulation and disclose synthetic demo data.
-- Main JavaScript bundle: HTTP 200.
-- Main stylesheet: HTTP 200.
+- Exact-head preview https://quant-pulse-3dc37hek5-earnal-hub.vercel.app: homepage `/` returned HTTP 200.
+- `/api/ai-decision` with GET returned HTTP 405 and `Allow: POST`, as expected for the POST-only route.
+- Security headers observed: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy.
+- Main JavaScript and stylesheet HTTP 200 checks were previously completed on the earlier preview candidate; they have not been independently rechecked on this exact-head preview.
 - `/api/ai-decision` with GET: HTTP 405 and `Allow: POST`, as expected for a POST-only route.
 - Response headers observed: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 - Gemini advisory default-disabled POST behavior is covered by the automated paper-execution smoke test. No live POST was sent during remote HTTP verification.
@@ -51,7 +52,7 @@ The platform response also included `Access-Control-Allow-Origin: *`. Keep the G
 
 ## Remaining access / human gates
 
-- GitHub branch protection for `main`: NOT ENABLED / NOT VERIFIED. The connected integration returned HTTP 403 on the branch-protection endpoint and exposes no branch-protection write action. In GitHub repository Settings → Branches, add a rule for `main`, require pull requests, and require checks `QuantPulse CI`, `Dependency Audit`, and `CodeQL`.
+- GitHub branch protection for `main`: NOT ENABLED / NOT VERIFIED. The connected integration could not verify the branch-protection endpoint and exposes no branch-protection write action. In GitHub repository Settings → Branches, add a rule for `main`, require pull requests, and require checks `QuantPulse CI`, `Dependency Audit`, and `CodeQL`.
 - Manual desktop/mobile/accessibility tests: NOT RUN.
 - Legal/IP, contributor ownership, asset redistribution, and dependency-license obligation review: NOT RUN. SBOM is not legal approval.
 - Commercial license: NOT SELECTED. Do not add a license until ownership and intended rights are reviewed.
