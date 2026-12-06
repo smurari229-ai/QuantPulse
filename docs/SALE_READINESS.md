@@ -31,7 +31,7 @@ These are point-in-time observations, not a guarantee that future builds or depl
 
 - Dependabot weekly update configuration for npm dependencies and GitHub Actions.
 - CodeQL JavaScript/TypeScript workflow for main-branch pushes, pull requests, weekly scheduled analysis, and manual dispatch.
-- Dependency Review workflow for pull requests targeting main; high-severity dependency changes are configured to fail the check.
+- Full npm dependency audit workflow for pull requests targeting main; generates an ephemeral lockfile without running package scripts and audits production plus development dependencies.
 - SECURITY.md with safe, private vulnerability-reporting guidance.
 - Pull request template covering verification, data provenance, trading safety, deployment impact, and rollback.
 - RELEASE_CHECKLIST.md covering source ownership, reproducible builds, security, financial safety, browser verification, and commercial handover.
