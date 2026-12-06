@@ -91,7 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside id="platform-sidebar" className="w-64 bg-slate-900 border-r border-slate-800 text-slate-300 flex flex-col shrink-0 select-none overflow-y-auto">
+    <aside id="platform-sidebar" className="hidden md:flex w-64 bg-slate-900 border-r border-slate-800 text-slate-300 flex-col shrink-0 select-none overflow-y-auto">
       <div className="p-3 space-y-5">
         {navSections.map((section) => (
           <div key={section.group}>
