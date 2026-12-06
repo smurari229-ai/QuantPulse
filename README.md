@@ -14,6 +14,7 @@ QuantPulse is a TypeScript/React research application for exploring simulated ma
 - Backtesting with modeled spread, slippage, and transaction costs.
 - Optional Gemini advisory endpoint; AI output is advisory only and never authorizes an order.
 - TypeScript and engine smoke-test suites wired into GitHub Actions.
+- Dependabot update configuration, CodeQL analysis workflow, and pull-request dependency review workflow are included on the sale-readiness branch; their first successful runs must be verified.
 
 ## Important current limitations
 
@@ -22,6 +23,7 @@ QuantPulse is a TypeScript/React research application for exploring simulated ma
 - The current application state is client-side/in-memory. Persistent multi-user accounts, hosted database storage, tenant isolation, and production-grade user management are not implemented.
 - No paying customers, revenue, or verified performance results are claimed.
 - No commercial/open-source license has yet been selected. Third-party dependency licenses remain separate and must be reviewed before transfer or redistribution.
+- A reproducible npm lockfile is not yet committed; clean npm ci verification remains blocked until one is generated and tested.
 
 ## Requirements
 
@@ -47,13 +49,13 @@ npm run build
 npm audit --omit=dev --audit-level=high
 ~~~
 
-The GitHub Actions workflow runs TypeScript checking, a production dependency audit, engine smoke tests, and a production build. A passing CI run verifies only the checks actually executed; it does not establish financial performance, regulatory compliance, or complete production readiness.
+The existing CI workflow runs TypeScript checking, a production dependency audit, engine smoke tests, and a production build. New security workflows are being introduced on the sale-readiness branch. A passing CI run verifies only the checks actually executed; it does not establish financial performance, regulatory compliance, or complete production readiness.
 
 ## Environment
 
 Set GEMINI_API_KEY only as a server-side environment variable when enabling the optional AI advisory endpoint. Never prefix it with VITE_, commit it, or expose it to browser code. Without the key, the optional Gemini endpoint is unavailable; deterministic risk controls remain separate from the AI advisory layer.
 
-See .env.example, docs/BUYER_BRIEF.md, and docs/SALE_READINESS.md.
+See .env.example, SECURITY.md, docs/BUYER_BRIEF.md, docs/DEMO_SCRIPT.md, docs/RELEASE_CHECKLIST.md, and docs/SALE_READINESS.md.
 
 ## Commercial positioning
 
