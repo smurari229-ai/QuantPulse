@@ -31,3 +31,12 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Audit production and development dependencies
         run: npm audit --audit-level=high
+      - name: Generate CycloneDX software bill of materials
+        run: npm sbom --sbom-format cyclonedx > quantpulse-sbom.cdx.json
+      - name: Upload SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantpulse-sbom
+          path: quantpulse-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
