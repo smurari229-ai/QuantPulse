@@ -9,7 +9,7 @@ Last reviewed: 2026-12-06
 - Latest inspected main GitHub Actions run: completed successfully.
 - Vercel project: quant-pulse, linked to smurari229-ai/QuantPulse.
 - Latest inspected production deployment: READY, built from main commit 41f28044021cbb30b86050fef551a19642e7839d.
-- Draft PR #3 targets main from sale-readiness-2026-12-06. It is open and has not been merged; latest inspected head at this report update is 5f19a52f9472f6b2490d903f5303f61c2046b938.
+- Draft PR #3 targets main from sale-readiness-2026-12-06. It is open and has not been merged; latest inspected head at this report update is c225ad04eee3676bae593ea515c349963827dee6.
 - No GitHub Releases were present at the time of the initial review.
 - No repository LICENSE file was present at the time of the initial review.
 - A package-lock.json is committed on the sale-readiness branch; the latest CI run verifies it with npm ci.
@@ -37,7 +37,7 @@ These are point-in-time observations, not a guarantee that future builds or depl
 - Pull request template covering verification, data provenance, trading safety, deployment impact, and rollback.
 - RELEASE_CHECKLIST.md covering source ownership, reproducible builds, security, financial safety, browser verification, and commercial handover.
 
-These files are committed. On PR head 5f19a52f9472f6b2490d903f5303f61c2046b938, QuantPulse CI completed successfully, including npm ci, TypeScript check, production dependency audit, engine smoke tests, and production build. The separate full npm dependency audit completed successfully using npm ci --ignore-scripts and npm audit across production and development dependencies. The same audit job generated and uploaded a CycloneDX SBOM artifact (42,390-byte ZIP; 223 dependency components, all with license metadata recorded; metadata presence is not a legal license review). CodeQL was still running at the latest check for this exact head. Workflow configuration is not equivalent to a complete security certification.
+These files are committed. On PR head c225ad04eee3676bae593ea515c349963827dee6, QuantPulse CI completed all verification steps successfully: npm ci, TypeScript check, production dependency audit, engine smoke tests, and production build. The separate full npm dependency audit completed successfully using npm ci --ignore-scripts and npm audit across production and development dependencies. The same audit job generated and uploaded a CycloneDX SBOM artifact (42,390-byte ZIP; 223 dependency components, all with license metadata recorded; metadata presence is not a legal license review). CodeQL was still running at the latest check for this exact head. Workflow configuration is not equivalent to a complete security certification.
 
 ## Remaining work before calling this production-ready or sale-complete
 
@@ -89,4 +89,4 @@ A successful CI run and a READY Vercel deployment do not replace the remaining c
 
 ## Current handoff status
 
-PR #3 remains a draft and must not be merged solely because CI passed. CodeQL completion on the latest head, dependency and IP review, manual browser/mobile checks, CSP validation, Gemini API abuse controls before opt-in, and release checklist evidence remain outstanding. The current PR preview must be checked against the latest docs/code commit; production main remains unchanged. Production main and production environment variables have not been changed by this work.
+PR #3 remains a draft and must not be merged solely because CI passed. CodeQL completion on the latest head, dependency and IP review, manual browser/mobile checks, CSP validation, Gemini API abuse controls before opt-in, and release checklist evidence remain outstanding. The Gemini advisory endpoint is now disabled by default and a smoke test confirms the default-off response; the API must remain disabled on public deployment until production-grade rate limiting and spend controls are added. The current PR preview must be checked against the latest docs/code commit; production main remains unchanged. Production main and production environment variables have not been changed by this work.
