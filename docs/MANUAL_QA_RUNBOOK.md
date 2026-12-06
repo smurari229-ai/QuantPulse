@@ -3,58 +3,60 @@
 ## Candidate under test
 
 - Branch: `sale-readiness-2026-12-06`
-- Verified commit: `0679bb1df42e4d9571bae85a9842c5691af5d79d`
-- Preview: https://quant-pulse-68edggw1u-earnal-hub.vercel.app
-- Production main was not changed by this work.
+- Verified candidate at this report: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e`
+- Preview: https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app
+- Preview alias: https://quant-pulse-git-sale-readiness-2026-12-06-earnal-hub.vercel.app
+- PR: https://github.com/smurari229-ai/QuantPulse/pull/3 (Draft; unmerged)
+- Production main remains `41f28044021cbb30b86050fef551a19642e7839d`; this work did not change it.
 
-## Automated evidence on the exact commit
+## Automated evidence on the exact candidate
 
 | Check | Result | Evidence |
 |---|---|---|
-| QuantPulse CI | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195477 |
-| Full Dependency Audit + CycloneDX SBOM | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195495 |
-| CodeQL | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616195456 |
-| Vercel preview | READY | https://quant-pulse-68edggw1u-earnal-hub.vercel.app |
+| QuantPulse CI | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707525 |
+| Full Dependency Audit + CycloneDX SBOM | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707591 |
+| CodeQL JavaScript/TypeScript | PASS | https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707602 |
 
-CI includes `npm ci`, TypeScript checking, production dependency audit, both smoke-test suites, and production build. The dependency workflow audits development and production dependencies and uploads a CycloneDX SBOM artifact.
+CodeQL's JavaScript/TypeScript analysis job and all listed steps completed successfully. CI covers clean lockfile install, TypeScript check, smoke tests, and production build. Dependency Audit installs with `npm ci --ignore-scripts`, audits production and development dependencies, generates a CycloneDX SBOM, and uploads a temporary workflow artifact. SBOM license metadata is an inventory aid, not legal approval.
 
-## Remote HTTP checks completed
+## Remote HTTP checks previously completed
 
-Checked against the preview deployment:
-- `/`: HTTP 200; HTML title and metadata correctly describe paper trading/risk simulation and disclose synthetic demo data.
-- Main JavaScript bundle: HTTP 200; content type `application/javascript`.
-- Main stylesheet: HTTP 200; content type `text/css`.
-- `/api/ai-decision` using GET: HTTP 405 with `Allow: POST`, as intended.
-- Security response headers observed: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
-- The Gemini advisory endpoint's default-disabled POST behavior is covered by the automated paper-execution smoke test. A live POST was not issued in this remote HTTP check.
+- `/`: HTTP 200; page title and metadata describe paper trading/risk simulation and disclose synthetic demo data.
+- Main JavaScript bundle: HTTP 200.
+- Main stylesheet: HTTP 200.
+- `/api/ai-decision` with GET: HTTP 405 and `Allow: POST`, as expected for a POST-only route.
+- Response headers observed: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
+- Gemini advisory default-disabled POST behavior is covered by the automated paper-execution smoke test. No live POST was sent during remote HTTP verification.
 
-## Manual tests still required
+## Manual tests — NOT RUN; require a human interactive browser/device
 
-These checks require a real interactive browser/device and must not be marked passed based only on HTTP fetches or CI:
-- [ ] Open the preview in desktop Chrome/Firefox and verify initial render, all 17 navigation views, charts, tables, and empty/loading/error states.
-- [ ] Open on Android Chrome at narrow and wide viewport widths; verify mobile section selector, scrolling, tables, and chart overflow.
-- [ ] Keyboard-only navigation: visible focus, logical tab order, select controls, dialogs, and buttons.
-- [ ] Screen-reader/accessibility spot check for labels, headings, status announcements, and color contrast.
-- [ ] Browser console/network review for CSP violations, failed chunks, uncaught exceptions, and unexpected third-party requests.
-- [ ] Confirm demo/synthetic labels remain visible in market/news views.
-- [ ] Confirm all order actions remain PAPER-only and the live broker adapter fails closed.
-- [ ] Confirm kill switch behavior and manual reset safeguards.
-- [ ] Confirm the AI advisory UI explains that it is advisory only and the API remains disabled by default.
+Do not mark these complete from CI or HTTP fetches alone.
+
+- [ ] Desktop Chrome and Firefox: initial render, all 17 navigation views, charts, tables, empty/loading/error states.
+- [ ] Android Chrome: narrow and wide viewport; mobile section selector, scrolling, table/chart overflow.
+- [ ] Keyboard-only: visible focus, logical tab order, select controls, dialogs, buttons.
+- [ ] Accessibility spot check: screen-reader labels/headings/status announcements and color contrast.
+- [ ] Browser console/network: CSP violations, failed chunks, uncaught exceptions, unexpected third-party requests.
+- [ ] Synthetic/demo labels visible in market and news views.
+- [ ] All order actions PAPER-only; live broker adapter fails closed.
+- [ ] Kill switch and manual reset safeguards.
+- [ ] AI advisory UI says advisory only; API remains disabled by default.
 - [ ] Capture dated screenshots and a short walkthrough from this exact candidate.
 
-## Security interpretation and caveats
+## Security caveats
 
-The configured CSP and security headers were observed in the deployed HTTP response. This is not a complete browser security assessment: CSP violation behavior, third-party script compatibility, API abuse resistance, auth/session controls, and browser-side behavior still require manual review. Vercel adds a preview feedback script from `vercel.live`; the current strict `script-src 'self'` policy does not allow that external script. This may suppress the optional preview feedback widget; it does not affect the bundled application assets. Do not weaken CSP solely to enable a nonessential preview widget without a security review.
+The deployed HTTP response showed configured security headers. This is not a complete browser security assessment. Browser CSP behavior, third-party script compatibility, API abuse resistance, authentication/session controls, and client-side behavior remain unverified. The strict `script-src 'self'` CSP blocks Vercel's optional injected `vercel.live` preview feedback script; do not weaken CSP solely to enable that nonessential widget without a security review.
 
-The platform response also includes `Access-Control-Allow-Origin: *`. The Gemini endpoint must remain disabled until authentication/abuse controls, rate limits, and spend limits have been reviewed. No live POST request to the AI endpoint was performed.
+The platform response also included `Access-Control-Allow-Origin: *`. Keep the Gemini endpoint disabled until authentication/abuse controls, rate limits, and spend limits are designed and tested. No live POST request was performed during HTTP verification.
 
-## Blocked / not completed by remote automation
+## Remaining access / human gates
 
-- GitHub branch protection: NOT ENABLED / NOT VERIFIED. The connected GitHub integration returned HTTP 403 for the branch-protection endpoint and exposes no write action for configuring rules. Repository metadata says the connected identity has admin permission, but the integration itself does not have the required endpoint access. Configure in GitHub repository Settings → Branches → Add branch protection rule for `main`, requiring pull requests and the CI, Dependency Audit, and CodeQL checks.
-- Manual interactive desktop/mobile/accessibility testing: NOT RUN by this remote HTTP/build workflow.
-- Legal/IP and dependency-license obligation review: NOT RUN; an SBOM is an inventory aid, not legal approval.
-- No release tag, production promotion, or PR merge was performed.
+- GitHub branch protection for `main`: NOT ENABLED / NOT VERIFIED. The connected integration returned HTTP 403 on the branch-protection endpoint and exposes no branch-protection write action. In GitHub repository Settings → Branches, add a rule for `main`, require pull requests, and require checks `QuantPulse CI`, `Dependency Audit`, and `CodeQL`.
+- Manual desktop/mobile/accessibility tests: NOT RUN.
+- Legal/IP, contributor ownership, asset redistribution, and dependency-license obligation review: NOT RUN. SBOM is not legal approval.
+- Commercial license: NOT SELECTED. Do not add a license until ownership and intended rights are reviewed.
+- No release tag, production promotion, or PR merge has been performed.
 
-## Safe handoff rule
+## Safe handoff
 
-Keep PR #3 as Draft and keep production main unchanged until the manual tests, branch protection, license/IP review, and buyer transfer terms are addressed. Do not represent the application as live trading, live market data, revenue-generating, regulated, or production-ready multi-tenant SaaS.
+Offer only as an early-stage paper-trading/risk-simulation source-code asset. Do not represent it as live trading, live market data, profitable, regulated, or production-ready multi-tenant SaaS. Keep PR #3 Draft and production main unchanged until the applicable human/legal release gates are resolved.
