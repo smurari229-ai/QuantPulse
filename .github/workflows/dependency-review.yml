@@ -1,20 +1,30 @@
-name: Dependency Review
+name: Dependency Audit
 
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: dependency-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  dependency-review:
+  audit:
+    name: Audit all npm dependencies
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Review dependency changes
-        uses: actions/dependency-review-action@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          fail-on-severity: high
+          node-version: 22
+      - name: Generate an ephemeral lockfile without running package scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
