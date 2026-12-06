@@ -4,7 +4,7 @@
 > **Status:** Preview deployed; sale-readiness pull request open, Draft and unmerged  
 > **Last updated:** 2026-12-06  
 > **Repository:** https://github.com/smurari229-ai/QuantPulse  
-> **Preview:** https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app  
+> **Preview:** https://quant-pulse-3dc37hek5-earnal-hub.vercel.app  
 > **PR:** https://github.com/smurari229-ai/QuantPulse/pull/3
 
 ## Short description
@@ -24,12 +24,12 @@ It is offered as an **early-stage source-code asset**, not as a profitable tradi
 
 ## Verification snapshot — exact candidate
 
-Candidate commit: `3bdb12e29cda79b2b4c0b1cf5a1e727ad4f3b19e` on `sale-readiness-2026-12-06`; PR #3 is Draft and unmerged.
+Latest branch head: `5a91c63f92e912b5d85a7fa4dbeb6095d62eb3d3` on `sale-readiness-2026-12-06`; PR #3 is Draft and unmerged. The latest Vercel preview is READY for this exact head.
 
-- QuantPulse CI: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707525
-- Full Dependency Audit + CycloneDX SBOM: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707591
-- CodeQL JavaScript/TypeScript: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47616707602
-- Vercel preview was READY for this candidate: https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app
+- QuantPulse CI: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439799
+- Full Dependency Audit + CycloneDX SBOM: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439811
+- CodeQL JavaScript/TypeScript: PASS — https://github.com/smurari229-ai/QuantPulse/actions/runs/47617439842
+- Vercel preview for this exact latest head is READY: https://quant-pulse-6jlpb50ad-earnal-hub.vercel.app
 - Prior remote HTTP checks returned homepage 200, main JS 200, stylesheet 200, and AI endpoint GET 405 with Allow: POST.
 - Configured CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers were observed. Browser-level CSP validation remains outstanding.
 - Detailed evidence and manual tests are in `docs/MANUAL_QA_RUNBOOK.md`.
