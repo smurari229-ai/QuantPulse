@@ -31,16 +31,16 @@ These are point-in-time observations, not a guarantee that future builds or depl
 
 - Dependabot weekly update configuration for npm dependencies and GitHub Actions.
 - CodeQL JavaScript/TypeScript workflow for main-branch pushes, pull requests, weekly scheduled analysis, and manual dispatch.
-- Full npm dependency audit workflow for pull requests targeting main; generates an ephemeral lockfile without running package scripts and audits production plus development dependencies.
+- Full npm dependency audit workflow for pull requests targeting main; generates a lockfile without running package scripts and audits production plus development dependencies. The audit for commit 681881cb27ca6dc8a9cf6b43223e069bcd3ac9f4 found 0 vulnerabilities and uploaded a short-lived lockfile artifact. The workflow is now configured to commit the generated lockfile to this same-repository PR branch.
 - SECURITY.md with safe, private vulnerability-reporting guidance.
 - Pull request template covering verification, data provenance, trading safety, deployment impact, and rollback.
 - RELEASE_CHECKLIST.md covering source ownership, reproducible builds, security, financial safety, browser verification, and commercial handover.
 
-These files are committed, but the newly introduced workflows must complete their first runs successfully before being counted as verified controls. Workflow configuration is not equivalent to a completed security scan.
+These files are committed. CodeQL completed successfully on commit 681881cb27ca6dc8a9cf6b43223e069bcd3ac9f4. The full npm dependency audit completed successfully with 0 reported vulnerabilities on that commit. The Dependency Audit workflow's first run that used a same-branch lockfile commit step is still pending verification. Workflow configuration is not equivalent to a complete security certification.
 
 ## Remaining work before calling this production-ready or sale-complete
 
-- Generate and commit a reproducible package-lock.json using the chosen Node/npm toolchain.
+- Confirm the generated package-lock.json is committed to this PR branch by the Dependency Audit workflow, then verify a clean npm ci install against that committed lockfile.
 - Run a clean npm ci install, typecheck, smoke tests, production build, and full dependency/security audit from the final sale branch.
 - Generate an SBOM and review all dependency licenses.
 - Confirm repository ownership, contributor rights, asset redistribution rights, and IP transfer terms.
@@ -50,7 +50,7 @@ These files are committed, but the newly introduced workflows must complete thei
 - Review the public Gemini API route for abuse/rate-limit exposure before enabling the key in a public deployment.
 - Verify Vercel environment variables without exposing secret values; remove unused secrets where appropriate.
 - Add durable persistence, authentication, tenant isolation, backups, and operational monitoring only if the intended buyer requires a hosted multi-user SaaS.
-- Optimize the approximately 505.51 kB minified JavaScript chunk reported by the earlier preview build.
+- The main JavaScript bundle was reduced from 505.51 kB to 292.12 kB by lazy-loading all 17 dashboard views; this is verified on the preview build for commit 32ede6c1e85def79d618a21506422ae0db8e0ce0. Continue monitoring per-view chunk sizes.
 - Capture original screenshots and a short walkthrough from the exact release candidate.
 - Enable main-branch protection and require passing checks before allowing direct merges, if repository settings permit.
 - Create a tagged release only after all applicable release gates are complete.
@@ -82,7 +82,7 @@ A successful CI run and a READY Vercel deployment do not replace the remaining c
 - Production URL returned HTTP 200 but remained on the main-branch version while PR #3 was unmerged.
 - Earlier Vercel runtime error aggregation for the inspected 7-day window reported no runtime errors. A 30-minute production runtime-log query returned no matching error/fatal logs.
 - Vercel Security Review findings endpoint returned 404 in the earlier connection, so a Vercel Security Review scan was NOT VERIFIED.
-- The earlier preview build reported a JavaScript bundle chunk of approximately 505.51 kB minified, slightly above Vite's 500 kB warning threshold.
+- The initial preview build reported a 505.51 kB main JavaScript bundle. Lazy-loading all 17 views reduced the main bundle to 292.12 kB on commit 32ede6c1e85def79d618a21506422ae0db8e0ce0; individual view chunks were all below 27 kB in that build.
 - Branch listing showed all returned branches with protected=false.
 
 ## Current handoff status
