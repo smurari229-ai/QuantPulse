@@ -112,8 +112,37 @@ export default function App() {
 
   return <div id="quantpulse-platform-root" className="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased selection:bg-blue-600 selection:text-white">
     <Header executionMode={executionMode} killSwitchState={killSwitchState} onTriggerKillSwitch={handleHeaderKillSwitch} dailyPnL={portfolio.dailyPnL} equity={portfolio.equity} isStaleData={isMarketDataStale} maxDataStalenessMs={riskConfig.maxDataStalenessMs} activeView={activeView} />
-    <div className="flex-1 flex min-h-0 min-w-0 overflow-hidden"><Sidebar activeView={activeView} onSelectView={setActiveView} failedRiskChecksCount={failedRiskChecksCount} />
-      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-auto p-4 md:p-6 bg-slate-950/60"><div className="w-full max-w-7xl min-w-0 mx-auto">
+    <div className="flex-1 flex flex-col md:flex-row min-h-0 min-w-0 overflow-hidden">
+      <div className="md:hidden border-b border-slate-800 bg-slate-900 p-2">
+        <label htmlFor="mobile-view-select" className="sr-only">Choose QuantPulse section</label>
+        <select
+          id="mobile-view-select"
+          aria-label="Choose QuantPulse section"
+          value={activeView}
+          onChange={(event) => setActiveView(event.target.value as NavViewId)}
+          className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="portfolio">Portfolio &amp; Capital</option>
+          <option value="market">Market Overview</option>
+          <option value="analysis">Market Analysis</option>
+          <option value="news">News &amp; Macro Events</option>
+          <option value="ai">AI Decision Engine</option>
+          <option value="strategy">Strategy Status</option>
+          <option value="backtest">Backtesting Lab</option>
+          <option value="paper">Paper Trading Console</option>
+          <option value="orders">Orders &amp; Trade History</option>
+          <option value="risk">Risk Monitor</option>
+          <option value="killswitch">Kill Switch &amp; Safety</option>
+          <option value="audit">Audit Trail</option>
+          <option value="failure_sim">Failure Simulation Lab</option>
+          <option value="roadmap">Architecture &amp; Roadmap</option>
+          <option value="system_design">Data Model &amp; APIs</option>
+          <option value="testing">Testing Matrix</option>
+          <option value="settings">Risk Rules &amp; Settings</option>
+        </select>
+      </div>
+      <Sidebar activeView={activeView} onSelectView={setActiveView} failedRiskChecksCount={failedRiskChecksCount} />
+      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-auto p-3 sm:p-4 md:p-6 bg-slate-950/60"><div className="w-full max-w-7xl min-w-0 mx-auto">
         <React.Suspense fallback={<div role="status" aria-live="polite" className="rounded-lg border border-slate-800 bg-slate-900 p-4 text-sm text-slate-400">Loading QuantPulse view…</div>}>
         {activeView === 'portfolio' && <PortfolioView portfolio={portfolio} riskConfig={riskConfig} />}
         {activeView === 'market' && <MarketOverviewView selectedSymbol={selectedSymbol} onSelectSymbol={handleSelectSymbol} bars={bars} snapshot={marketSnapshot} validationResult={validationResult} isStaleData={isMarketDataStale} />}
